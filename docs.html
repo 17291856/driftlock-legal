@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DriftLock documentation</title><link rel="stylesheet" href="style.css"></head><body>
+<header><img src="logo.png" alt=""><h1>DriftLock</h1></header><nav><a href="docs.html">Documentation</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+<p>DriftLock is a free Atlassian Forge app for Jira Cloud. It checks whether a ticket still agrees with the Confluence specs it links to, and whether other open tickets touch the same part of the system, before people or AI coding agents start building.</p>
+<img class="shot" src="radar.png" alt="DriftLock project radar">
+<h2>Install</h2>
+<ol><li>Install DriftLock from the Atlassian Marketplace on your Jira Cloud site.</li><li>Open any issue: the <b>DriftLock Pre-Flight Radar</b> panel appears on the issue.</li><li>Open your project sidebar: <b>DriftLock Radar</b> shows the whole project.</li><li>No data yet? Switch on <b>Demo scenario</b> on the project page to see every feature with sample data.</li></ol>
+<h2>Issue panel</h2>
+<p>Scores the ticket 0–100 and returns <b>CLEAR</b>, <b>WARN</b> or <b>HOLD</b>. It lists:</p>
+<ul><li>Numeric contradictions between the ticket and linked Confluence pages, with units normalised (hours/minutes, req/min/req/s, s/ms).</li><li>Spec version drift since the last locked baseline.</li><li>Scope added only in comments.</li><li>Sibling tickets touching the same component, API route or entity.</li></ul>
+<p>When the ticket and specs agree, click <b>Lock baseline</b>. Later changes to either side are reported against that baseline.</p>
+<h2>Project page</h2>
+<ul><li>Dependency graph from Confluence specs to Jira issues, with drift and collision lines.</li><li>What-if simulator: describe a spec change in plain English and see which tickets it affects, ranked by severity.</li><li>Pre-flight audit log of every gate check, including checks from Rovo and MCP clients.</li></ul>
+<h2>Rovo agent and Atlassian MCP</h2>
+<p>The Rovo agent <b>DriftLock Pre-Flight Architect</b> and the Atlassian MCP server expose six tools: <code>scan-issue-readiness</code>, <code>lock-issue-baseline</code>, <code>check-sprint-collisions</code>, <code>evaluate-change-blast-radius</code>, <code>record-agent-preflight</code>, <code>map-teamwork-context</code>. Example prompt: <i>"Run a DriftLock pre-flight check on PAY-101 before coding."</i></p>
+<h2>Teamwork Graph</h2>
+<p><code>map-teamwork-context</code> asks the Teamwork Graph which Confluence pages and work items relate to a ticket and flags those the ticket never links to. If the graph is unavailable, DriftLock uses a locally derived graph and labels it as such.</p>
+<h2>Limits</h2>
+<ul><li>Spec comparison is rule-based (numbers, units, versions, entities). It does not understand free-form prose changes.</li><li>Only Confluence pages linked to the issue (remote links) are compared.</li></ul>
+<footer>DriftLock is an independent app and is not made or endorsed by Atlassian.</footer>
+</body></html>
